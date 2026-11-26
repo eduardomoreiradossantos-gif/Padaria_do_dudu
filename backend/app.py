@@ -1,10 +1,12 @@
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from mysql.connector import Error
 
-from models.entidades import Cliente, Funcionario, Produto
-from daos.dao import ClienteDAO, FuncionarioDAO, ProdutoDAO, PedidoDAO
+from models import Cliente, Funcionario, Produto
+from daos import ClienteDAO, FuncionarioDAO, ProdutoDAO, PedidoDAO
 
 app = Flask(__name__)
+CORS(app)
 
 cliente_dao = ClienteDAO()
 funcionario_dao = FuncionarioDAO()
@@ -123,7 +125,13 @@ def cadastrar_pedido():
         novo_id = pedido_dao.inserir(
             int(dados["id_cliente"]),
             int(dados["id_funcionario"]),
-            dados["itens"]
+            dados["itens"],
+            {
+                "cep": dados.get("cep"), "logradouro": dados.get("logradouro"),
+                "numero": dados.get("numero"), "complemento": dados.get("complemento"),
+                "bairro": dados.get("bairro"), "cidade": dados.get("cidade"),
+                "estado": dados.get("estado")
+            }
         )
         return jsonify({"mensagem": "Pedido cadastrado com sucesso.", "id_pedido": novo_id}), 201
     except (ValueError, KeyError, TypeError) as erro:

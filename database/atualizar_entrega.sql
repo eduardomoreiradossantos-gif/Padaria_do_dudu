@@ -1,0 +1,10 @@
+USE sistema_padaria;
+
+ALTER TABLE pedidos
+ADD COLUMN cep VARCHAR(9),
+ADD COLUMN logradouro VARCHAR(150),
+ADD COLUMN numero VARCHAR(20),
+ADD COLUMN complemento VARCHAR(100),
+ADD COLUMN bairro VARCHAR(100),
+ADD COLUMN cidade VARCHAR(100),
+ADD COLUMN estado VARCHAR(2);

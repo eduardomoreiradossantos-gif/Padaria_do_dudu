@@ -30,6 +30,7 @@ O projeto possui as seguintes tabelas:
 
 - 🐍 Python
 - 🔥 Flask
+- 🌍 Flask-CORS
 - 🗄️ MySQL
 - 💾 SQL
 - 🌐 HTML5
@@ -64,9 +65,9 @@ Padaria_do_dudu/
 ├── 📁 database/
 │   └── 📄 banco_padaria.sql
 │
-├── 📁 diagrama_de_classes/
-│   ├── 🖼️ conceitual.PNG
-│   └── 🖼️ logico.PNG
+├── 📁 docs/
+│   ├── 🖼️ Conceitual.PNG
+│   └── 🖼️ Logico.png
 │
 ├── 📁 pages/
 │   ├── 📄 clientes.html
@@ -93,9 +94,7 @@ Padaria_do_dudu/
 
 ## 🐍 Conexão com Python
 
-O arquivo responsável pela conexão com o banco de dados é:
-
-`backend/conexao.py`
+O arquivo responsável pela conexão com o banco de dados é `backend/conexao.py`. Os arquivos `backend/models/__init__.py` e `backend/daos/__init__.py` também organizam e disponibilizam as classes de entidades e DAOs para o restante do back-end.
 
 Para instalar as dependências do projeto, abra o terminal na pasta principal e execute:
 
@@ -170,3 +169,8 @@ Trabalho desenvolvido para as disciplinas de **Desenvolvimento Web (DWS), Progra
   <br>
   <i>Projeto Integrado – 2026</i>
 </p>
+
+
+### Entrega por CEP
+
+Na tela de pedidos, o formulário possui uma seção de entrega. Digite o CEP e clique em **Buscar CEP** para consultar a ViaCEP e preencher rua, bairro, cidade e estado. Número e complemento são preenchidos manualmente. Os dados da entrega são armazenados junto ao pedido.

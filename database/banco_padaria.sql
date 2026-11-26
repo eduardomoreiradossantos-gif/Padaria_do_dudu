@@ -31,6 +31,13 @@ CREATE TABLE IF NOT EXISTS pedidos (
     id_funcionario INT NOT NULL,
     data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(20) NOT NULL DEFAULT 'em preparo',
+    cep VARCHAR(9),
+    logradouro VARCHAR(150),
+    numero VARCHAR(20),
+    complemento VARCHAR(100),
+    bairro VARCHAR(100),
+    cidade VARCHAR(100),
+    estado VARCHAR(2),
     CONSTRAINT chk_pedido_status CHECK (status IN ('em preparo', 'pronto', 'entregue', 'cancelado')),
     FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)

@@ -62,7 +62,7 @@ async function carregarProdutos() {
             <tr>
                 <td>${produto.id_produto}</td>
                 <td>${produto.nome}</td>
-                <td>${produto.descricao || "-"}</td>
+                <td>${produto.categoria || "-"}</td>
                 <td>R$ ${Number(produto.preco).toFixed(2)}</td>
             </tr>
         `;
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
             const dados = {
                 nome: this.nome.value,
-                descricao: this.descricao.value,
+                categoria: this.categoria.value,
                 preco: Number(this.preco.value)
             };
 
@@ -184,8 +184,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
             const dados = {
                 nome: this.nome.value,
-                cargo: this.cargo.value,
-                senha: this.senha.value
+                cargo: this.cargo.value
             };
 
             try {
@@ -226,6 +225,31 @@ document.addEventListener("DOMContentLoaded", async function() {
             mostrarMensagem("mensagemPedido", erro.message);
         }
 
+        document.getElementById("buscarCep").addEventListener("click", async function() {
+            const cep = document.getElementById("pedidoCep").value.replace(/\D/g, "");
+            const mensagem = document.getElementById("mensagemCep");
+
+            if (cep.length !== 8) {
+                mensagem.innerText = "Digite um CEP com 8 números.";
+                return;
+            }
+
+            mensagem.innerText = "Buscando endereço...";
+            try {
+                const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const endereco = await resposta.json();
+                if (endereco.erro) throw new Error("CEP não encontrado.");
+
+                document.getElementById("pedidoLogradouro").value = endereco.logradouro || "";
+                document.getElementById("pedidoBairro").value = endereco.bairro || "";
+                document.getElementById("pedidoCidade").value = endereco.localidade || "";
+                document.getElementById("pedidoEstado").value = endereco.uf || "";
+                mensagem.innerText = "Endereço encontrado! Preencha o número e complemento.";
+            } catch (erro) {
+                mensagem.innerText = erro.message || "Não foi possível consultar o CEP.";
+            }
+        });
+
         document.getElementById("formPedido").addEventListener("submit", async function(evento) {
             evento.preventDefault();
 
@@ -235,7 +259,14 @@ document.addEventListener("DOMContentLoaded", async function() {
                 itens: [{
                     id_produto: Number(this.id_produto.value),
                     quantidade: Number(this.quantidade.value)
-                }]
+                }],
+                cep: this.cep.value.replace(/\D/g, ""),
+                logradouro: this.logradouro.value,
+                numero: this.numero.value,
+                complemento: this.complemento.value,
+                bairro: this.bairro.value,
+                cidade: this.cidade.value,
+                estado: this.estado.value
             };
 
             try {

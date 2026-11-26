@@ -7,7 +7,8 @@ def conectar():
             host="localhost",
             user="root",
             password="",
-            database="sistema_padaria"
+            database="sistema_padaria",
+            port=3306
         )
     except Error as erro:
         print("Erro ao conectar ao banco:", erro)

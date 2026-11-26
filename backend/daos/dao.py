@@ -119,7 +119,7 @@ class PedidoDAO:
             cur.close()
             con.close()
 
-    def inserir(self, id_cliente, id_funcionario, itens):
+    def inserir(self, id_cliente, id_funcionario, itens, entrega=None):
         con = conectar()
         if not con:
             raise RuntimeError("Não foi possível conectar ao banco.")
@@ -140,9 +140,14 @@ class PedidoDAO:
             if not isinstance(itens, list) or len(itens) == 0:
                 raise ValueError("O pedido precisa ter pelo menos um item.")
 
+            entrega = entrega or {}
             cur.execute(
-                "INSERT INTO pedidos (id_cliente, id_funcionario) VALUES (%s, %s)",
-                (id_cliente, id_funcionario)
+                """INSERT INTO pedidos
+                (id_cliente, id_funcionario, cep, logradouro, numero, complemento, bairro, cidade, estado)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                (id_cliente, id_funcionario, entrega.get("cep"), entrega.get("logradouro"),
+                 entrega.get("numero"), entrega.get("complemento"), entrega.get("bairro"),
+                 entrega.get("cidade"), entrega.get("estado"))
             )
             id_pedido = cur.lastrowid
 
