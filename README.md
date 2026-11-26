@@ -1,32 +1,41 @@
-# 🥖 Sistema de Gerenciamento de Pedidos – Padaria
+# 🥖 Padaria.sys — Sistema de Gerenciamento de Pedidos
 
-**Projeto Integrado – DWS | POO | BD – 2026**
+**Projeto Integrado – DWS | POO | Banco de Dados (BD) – 2026**
+
+<p align="center">
+  Sistema web para organizar clientes, funcionários, produtos e pedidos de uma padaria, incluindo endereço de entrega com consulta de CEP.
+</p>
 
 ---
 
 ## 📌 Sobre o projeto
 
-O Sistema de Gerenciamento de Pedidos de uma Padaria tem como objetivo organizar e facilitar o controle de clientes, funcionários, produtos e pedidos.
+O **Padaria.sys** é um sistema de gerenciamento desenvolvido para facilitar o controle e o registro das atividades de uma padaria. A aplicação reúne cadastros de clientes, funcionários e produtos, além do registro de pedidos e informações de entrega.
 
-O projeto está sendo desenvolvido como parte do Projeto Integrado das disciplinas de Desenvolvimento Web (DWS), Programação Orientada a Objetos (POO) e Banco de Dados (BD).
+O projeto integra as disciplinas de **Desenvolvimento Web (DWS)**, **Programação Orientada a Objetos (POO)** e **Banco de Dados (BD)**, utilizando uma interface web, uma API desenvolvida em Python/Flask e um banco de dados MySQL.
 
-## 🎯 Objetivo
+## 🎯 Objetivos
 
-Desenvolver um sistema para gerenciamento de uma padaria, integrando banco de dados MySQL, programação orientada a objetos com Python e uma interface web desenvolvida com HTML, CSS e JavaScript.
+- Organizar os cadastros de clientes, funcionários e produtos.
+- Registrar e consultar pedidos.
+- Armazenar os itens e quantidades de cada pedido.
+- Registrar o endereço de entrega dos pedidos.
+- Consultar endereço a partir do CEP por meio da API ViaCEP.
+- Integrar front-end, back-end e banco de dados.
 
-## 🗄️ Banco de Dados
+## ✨ Funcionalidades
 
-O banco de dados utilizado é o **MySQL**, com o nome `sistema_padaria`.
+| Área | Funcionalidades |
+|---|---|
+| 🏠 **Início** | Página principal e atalhos para as áreas do sistema; indicação do status da API. |
+| 👥 **Clientes** | Cadastro e consulta de clientes. |
+| 👨‍🍳 **Funcionários** | Cadastro e consulta de funcionários e cargos. |
+| 🥐 **Produtos** | Cadastro e consulta de produtos, categorias e preços. |
+| 🛒 **Pedidos** | Registro e consulta de pedidos, cliente, funcionário, produtos e quantidades. |
+| 🚚 **Entrega** | Campos de CEP, rua, número, complemento, bairro, cidade e estado. |
+| 📍 **ViaCEP** | Consulta de CEP para preencher automaticamente os dados de endereço disponíveis. |
 
-O projeto possui as seguintes tabelas:
-
-- 👥 **clientes:** armazena os dados dos clientes.
-- 👨‍🍳 **funcionarios:** armazena os dados dos funcionários.
-- 🥐 **produtos:** armazena os produtos disponíveis na padaria.
-- 🛒 **pedidos:** registra os pedidos realizados.
-- 📦 **itens_pedido:** armazena os produtos e as quantidades de cada pedido.
-
-## 🛠️ Tecnologias utilizadas
+## 🛠️ Tecnologias
 
 - 🐍 Python
 - 🔥 Flask
@@ -39,138 +48,185 @@ O projeto possui as seguintes tabelas:
 - 🖥️ XAMPP
 - 🐙 Git e GitHub
 - 📊 brModelo
+- 📍 API ViaCEP
 
 ## 📁 Estrutura do projeto
 
 ```text
 Padaria_do_dudu/
 │
-├── 📄 index.html
-├── 📄 README.md
+├── index.html
+├── README.md
 │
-├── 📁 backend/
-│   ├── 📄 app.py
-│   ├── 📄 conexao.py
-│   ├── 📄 testar_conexao.py
-│   ├── 📄 requirements.txt
+├── backend/
+│   ├── app.py
+│   ├── conexao.py
+│   ├── testar_conexao.py
+│   ├── requirements.txt
 │   │
-│   ├── 📁 daos/
-│   │   ├── 📄 __init__.py
-│   │   └── 📄 dao.py
+│   ├── daos/
+│   │   ├── __init__.py
+│   │   └── dao.py
 │   │
-│   └── 📁 models/
-│       ├── 📄 __init__.py
-│       └── 📄 entidades.py
+│   └── models/
+│       ├── __init__.py
+│       └── entidades.py
 │
-├── 📁 database/
-│   └── 📄 banco_padaria.sql
+├── database/
+│   ├── banco_padaria.sql
+│   └── atualizar_entrega.sql
 │
-├── 📁 docs/
-│   ├── 🖼️ Conceitual.PNG
-│   └── 🖼️ Logico.png
+├── docs/
+│   ├── conceitual.PNG
+│   ├── Logico.png
+│   ├── wireframe_inicio.png
+│   ├── wireframe_clientes.png
+│   ├── wireframe_produtos.png
+│   ├── wireframe_funcionarios.png
+│   └── wireframe_pedidos.png
 │
-├── 📁 pages/
-│   ├── 📄 clientes.html
-│   ├── 📄 funcionarios.html
-│   ├── 📄 pedidos.html
-│   └── 📄 produtos.html
+├── pages/
+│   ├── clientes.html
+│   ├── funcionarios.html
+│   ├── pedidos.html
+│   └── produtos.html
 │
-├── 📁 script/
-│   └── 📄 script.js
+├── script/
+│   └── script.js
 │
-└── 📁 style/
-    └── 📄 style.css
+└── style/
+    └── style.css
 ```
 
-## ⚙️ Como executar o banco de dados
+## 🖼️ Documentação visual — diagramas e wireframes
+
+A pasta `docs/` reúne a modelagem do banco de dados e os wireframes das interfaces do sistema.
+
+### Diagramas
+
+- **conceitual.PNG:** representação conceitual do banco de dados.
+- **Logico.png:** representação lógica das tabelas e seus relacionamentos.
+
+### Wireframes
+
+| Arquivo | Interface representada |
+|---|---|
+| `wireframe_inicio.png` | Página inicial e atalhos de gerenciamento. |
+| `wireframe_clientes.png` | Cadastro e listagem de clientes. |
+| `wireframe_produtos.png` | Cadastro e listagem de produtos. |
+| `wireframe_funcionarios.png` | Cadastro e listagem de funcionários. |
+| `wireframe_pedidos.png` | Registro de pedidos e área de entrega. |
+
+<sub>Os wireframes são representações visuais de referência das páginas do sistema.</sub>
+
+## 🗄️ Banco de dados
+
+O sistema utiliza o MySQL e o banco de dados **`sistema_padaria`**.
+
+| Tabela | Finalidade |
+|---|---|
+| `clientes` | Dados dos clientes cadastrados. |
+| `funcionarios` | Dados dos funcionários, cargos e situação. |
+| `produtos` | Nome, categoria, preço e disponibilidade dos produtos. |
+| `pedidos` | Registro dos pedidos, cliente, funcionário, status e endereço de entrega. |
+| `itens_pedido` | Produtos, quantidades e preços unitários associados a cada pedido. |
+
+### 📦 Importar o banco no XAMPP
 
 1. Instale e abra o **XAMPP**.
-2. Inicie os serviços **Apache** e **MySQL**.
-3. Acesse o phpMyAdmin pelo endereço `http://localhost/phpmyadmin`.
-4. Clique na aba **Importar**.
-5. Selecione o arquivo `database/banco_padaria.sql`.
-6. Clique em **Executar**.
-7. O banco `sistema_padaria` será criado com suas respectivas tabelas.
+2. Inicie o serviço **MySQL** (e o Apache, se for acessar o phpMyAdmin localmente).
+3. Acesse `http://localhost/phpmyadmin`.
+4. Clique em **Importar**.
+5. Selecione `database/banco_padaria.sql`.
+6. Execute a importação. O script cria o banco `sistema_padaria`, as tabelas e alguns registros iniciais.
 
-## 🐍 Conexão com Python
+> **Se o banco já foi criado anteriormente:** use `database/atualizar_entrega.sql` para adicionar os campos de entrega, em vez de importar novamente o banco completo. Confira o script antes de executá-lo para evitar duplicar ou conflitar com alterações já feitas.
 
-O arquivo responsável pela conexão com o banco de dados é `backend/conexao.py`. Os arquivos `backend/models/__init__.py` e `backend/daos/__init__.py` também organizam e disponibilizam as classes de entidades e DAOs para o restante do back-end.
+## 🐍 Back-end e POO
 
-Para instalar as dependências do projeto, abra o terminal na pasta principal e execute:
+O back-end foi desenvolvido em Python utilizando Flask para disponibilizar as rotas da API. As classes de entidades estão organizadas em `backend/models/entidades.py`, e as operações de acesso ao banco ficam em `backend/daos/dao.py`.
+
+Os arquivos `__init__.py` dos diretórios `models` e `daos` importam e disponibilizam as classes desses pacotes, facilitando as importações no aplicativo.
+
+### 📦 Instalar dependências
+
+No terminal, entre na pasta `backend`:
 
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-Para testar a conexão com o MySQL, execute:
+### 🔎 Testar a conexão
+
+Com o MySQL iniciado e a configuração em `backend/conexao.py` ajustada, execute na pasta `backend`:
 
 ```bash
 python testar_conexao.py
 ```
 
-Para iniciar o servidor Flask, execute:
+### ▶️ Iniciar a API
+
+Na pasta `backend`, execute:
 
 ```bash
 python app.py
 ```
 
-O servidor será iniciado no endereço:
+A API estará disponível localmente em:
 
 `http://127.0.0.1:5000`
 
-## 🌐 Execução do site
+## 🌐 Executar o front-end
 
-Para acessar o sistema pelo XAMPP:
+1. Coloque a pasta do projeto em `C:\xampp\htdocs\Padaria_do_dudu`.
+2. Inicie o Apache e o MySQL no XAMPP.
+3. Execute a API Flask, seguindo as instruções acima.
+4. Acesse no navegador:
 
-1. Coloque a pasta `Padaria_do_dudu` dentro de `C:\xampp\htdocs`.
-2. Inicie o Apache pelo XAMPP.
-3. Inicie o MySQL pelo XAMPP.
-4. Execute o servidor Flask pelo terminal.
-5. Acesse o endereço:
+   `http://localhost/Padaria_do_dudu/`
 
-`http://localhost/Padaria_do_dudu/`
-
-O arquivo `index.html` é a página inicial do sistema.
+A página inicial é `index.html`. A navegação para clientes, produtos, funcionários e pedidos é feita pelas páginas localizadas na pasta `pages/`.
 
 ## 🔌 Rotas da API
 
-| Método | Rota | Funcionalidade |
+| Método | Rota | Descrição |
 |:---:|---|---|
-| GET | `/api/clientes` | Consultar clientes |
-| POST | `/api/clientes` | Cadastrar clientes |
-| GET | `/api/produtos` | Consultar produtos |
-| POST | `/api/produtos` | Cadastrar produtos |
-| GET | `/api/funcionarios` | Consultar funcionários |
-| POST | `/api/funcionarios` | Cadastrar funcionários |
-| GET | `/api/pedidos` | Consultar pedidos |
-| POST | `/api/pedidos` | Registrar pedidos |
+| `GET` | `/` | Status da API e lista de rotas. |
+| `GET` | `/api/clientes` | Lista clientes cadastrados. |
+| `POST` | `/api/clientes` | Cadastra um cliente. |
+| `GET` | `/api/funcionarios` | Lista funcionários. |
+| `POST` | `/api/funcionarios` | Cadastra um funcionário. |
+| `GET` | `/api/produtos` | Lista produtos. |
+| `POST` | `/api/produtos` | Cadastra um produto. |
+| `GET` | `/api/pedidos` | Lista pedidos. |
+| `POST` | `/api/pedidos` | Registra um pedido com itens e dados de entrega enviados. |
+
+## 📍 Consulta de CEP — ViaCEP
+
+Na página de pedidos, a área de entrega permite informar o CEP e consultar a ViaCEP. Quando o CEP é válido e a API retorna os dados, os campos disponíveis do endereço (logradouro, bairro, cidade e estado) são preenchidos. O número e o complemento são informados manualmente.
+
+A consulta depende de conexão com a internet e da disponibilidade do serviço ViaCEP. O CEP não substitui a conferência do endereço pelo usuário.
 
 ## 📚 Etapas do projeto
 
 | Etapa | Entrega |
-|:---:|---|
-| 📝 **Etapa 1** | Modelagem do banco de dados e diagramas conceitual e lógico. |
-| 💻 **Etapa 2** | Desenvolvimento do back-end em Python, POO, DAOs e Flask. |
-| 🚀 **Entrega Final** | Integração do banco de dados, back-end e front-end com HTML, CSS e JavaScript. |
+|---|---|
+| 📝 **Modelagem** | Modelagem do banco e diagramas conceitual e lógico. |
+| 💻 **Desenvolvimento** | Implementação das entidades, DAOs, conexão e API Flask. |
+| 🌐 **Interface** | Páginas HTML, CSS e JavaScript integradas à API. |
+| 🚀 **Integração** | Comunicação entre front-end, back-end e MySQL, incluindo registro de pedidos e entrega. |
 
 ## 👨‍💻 Projeto Integrado
 
-Trabalho desenvolvido para as disciplinas de **Desenvolvimento Web (DWS), Programação Orientada a Objetos (POO) e Banco de Dados (BD)**.
-
 **Instituição:** Colégio UNASP-HT  
 **Turma:** 2° TIA  
-**Ano:** 2026
+**Ano:** 2026  
+**Disciplinas:** Desenvolvimento Web (DWS), Programação Orientada a Objetos (POO) e Banco de Dados (BD)
 
 ---
 
 <p align="center">
-  🥖 <strong>Sistema de Gerenciamento de Pedidos – Padaria</strong>
-  <br>
-  <i>Projeto Integrado – 2026</i>
+  🥖 <strong>Padaria.sys — Sistema de Gerenciamento de Pedidos</strong><br>
+  <i>Projeto Integrado — 2026</i>
 </p>
-
-
-### Entrega por CEP
-
-Na tela de pedidos, o formulário possui uma seção de entrega. Digite o CEP e clique em **Buscar CEP** para consultar a ViaCEP e preencher rua, bairro, cidade e estado. Número e complemento são preenchidos manualmente. Os dados da entrega são armazenados junto ao pedido.
